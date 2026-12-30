@@ -13,37 +13,33 @@ An end-to-end e-commerce data analysis project built on the **Olist Brazilian E-
 ## Dashboard Preview
 ![Olist E-Commerce Dashboard](images/dashboard_overview.png)
 
-> *Note: Designed with a custom **Dark Lavender** theme (`powerbi/olist_dark_theme.json`) for high contrast and readability across executive KPIs and analytical visuals.*
-
 ---
 
 ## Tech Stack
 * **Data Ingestion:** Python (`pandas`, `SQLAlchemy`, `PyMySQL`)
-* **Data Storage & Transformation:** MySQL (`olist_analytics`) — star schema modeling, data cleaning, and analytical SQL queries
-* **Visualization & BI:** Power BI Desktop, DAX, Custom Dark Lavender JSON Theme (`olist_dark_theme.json`)
+* **Data Storage & Transformation:** MySQL (`olist_analysis`) — star schema modeling, data cleaning, and analytical SQL queries
+* **Visualization & BI:** Power BI Desktop, DAX
 * **Version Control:** Git & GitHub
 
 ---
 
 ## Architecture (ELT Pipeline)
 1. **Extract:** Downloaded raw relational CSV files from the [Kaggle Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
-2. **Load:** Used Python to ingest the raw CSV files directly into a MySQL database (`olist_analytics`).
+2. **Load:** Used Python to ingest the raw CSV files directly into a MySQL database (`olist_analysis`).
 3. **Transform:** Cleaned timestamps, engineered `fct_orders`, and built a star schema connecting `fct_orders`, `order_items`, `products`, `product_category_name_translation`, and `order_reviews`.
-4. **Visualize:** Connected Power BI to MySQL, created reusable DAX measures (`_Measures` table), and applied a custom dark-mode theme for executive-ready reporting.
-
+4. **Visualize:** Connected Power BI to MySQL, created reusable DAX measures (`_Measures` table)
 ---
 
 ## Repository Structure
 ```text
 olist-ecommerce-analytics/
 ├── sql/
-│   ├── 01_data_cleaning.sql
-│   ├── 02_fct_orders.sql
-│   └── 03_business_analysis.sql
-├── powerbi/
-│   └── olist_dark_theme.json
+│   ├── analysis.sql
+│   ├── cleaning.sql
+│   └── fct_orders.sql
 ├── images/
 │   └── dashboard_overview.png
+├── load_raw.py
 └── README.md
 ```
 
@@ -75,10 +71,9 @@ olist-ecommerce-analytics/
 
 ## How to Run Locally
 1. Download the raw CSV files from the [Kaggle Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
-2. Load the CSV files into your local MySQL server under the `olist_analytics` database.
-3. Run the SQL scripts in `sql/` in order (`01_data_cleaning.sql` → `02_fct_orders.sql` → `03_business_analysis.sql`).
+2. Load the CSV files into your local MySQL server under the `olist_analysis` database.
+3. Run the SQL scripts in `sql/` in order (`cleaning.sql` → `fct_orders.sql` → `analysis.sql`).
 4. Download the `.pbix` file from the [Google Drive folder](https://drive.google.com/drive/folders/1-nqCucLHyFL6-V_wpOMfNFzfCUrtCQ_R?usp=drive_link), open it in **Power BI Desktop**, and update the data source settings to point to your local MySQL server.
-5. *(Optional)* Import `powerbi/olist_dark_theme.json` via **View → Themes → Browse for themes** to apply the custom dark lavender styling.
 
 ---
 
